@@ -204,3 +204,7 @@ html[lang=ka] h2{font-size:clamp(1.65rem,3.3vw,2.8rem);line-height:1.16}html[lan
 @media(max-width:1340px){html[lang=ka] .nav{gap:0}html[lang=ka] .nav a{font-size:1.25rem}}
 @media(max-width:999px){html[lang=ka] .hero h1{font-size:clamp(1.5rem,7vw,3.2rem)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important;animation:none!important}}
+
+/* cookie question */
+.ask{position:fixed;z-index:36;left:20px;bottom:20px;width:min(470px,calc(100vw - 40px));background:var(--white);color:var(--charcoal);border-radius:var(--r);padding:22px 24px;box-shadow:0 14px 44px #29282452;display:grid;gap:16px;line-height:1.5}.ask a{font-weight:700;white-space:nowrap}.ask div{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ask .btn{min-height:50px;font-size:1.05rem;padding-inline:.6em}.asking .dock{display:none}
+@media(max-width:700px){.ask{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:auto;padding:16px;font-size:1rem;gap:12px}}
