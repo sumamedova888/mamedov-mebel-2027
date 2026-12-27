@@ -3,19 +3,6 @@ const smooth=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smoot
 const EV=window.COLOURS.map(([code,name,group,isNew,hex,img])=>({code,name,group,hex,img})), by=c=>EV.find(s=>s.code===c), flat=c=>c.group==='gloss'||c.group==='soft';
 const bg=(el,c)=>{el.style.backgroundColor=c.hex;if(!flat(c))el.style.backgroundImage=`url(${c.img})`};
 
-/* four promises: open one to try it */
-const FA=$$('#facts>li'),FU=$('#facts');let door=null,city=['Tbilisi','Tbilisi'],tw=320;
-const mt=v=>(v/100).toFixed(1).replace('.',M.t(',','.'))+M.t(' m',' m');
-FA.forEach((l,i)=>l.querySelector('.top').onclick=()=>{const was=l.classList.contains('open'),shut=was&&innerWidth<1000;FA.forEach((x,j)=>{const o=i===j&&!shut;x.classList.toggle('open',o);x.querySelector('.top').setAttribute('aria-expanded',o)});FU.style.setProperty('--c',i)});
-const press=(q,b)=>$$(q).forEach(x=>x.setAttribute('aria-pressed',x===b));
-function promises(){$('#tape').style.setProperty('--w',(tw-100)/400);$('#tape output').textContent=mt(tw);$('#tw').setAttribute('aria-valuetext',mt(tw));$('#watape').href=M.wa(M.t('Salam! Pulsuz ölçü istəyirəm. Divarın eni təxminən {w}.','Hello! I’d like free measuring. The wall is about {w} wide.',{w:mt(tw)}));
-  $('#road b').textContent=M.t(...city);$('#wacity').href=M.wa(M.t('Salam! {c} üçün mebel sifarişi və pulsuz çatdırılma barədə yazıram. Ünvan: ','Hello! I’d like to order furniture with free delivery to {c}. Address: ',{c:M.t(...city)}));
-  if(door)$('#door p').textContent=door.code+' '+door.name}
-$('#tw').oninput=e=>{tw=+e.target.value;promises()};
-$$('[data-city]').forEach(b=>b.onclick=()=>{press('[data-city]',b);city=b.dataset.city.split('|');const r=$('#road');r.classList.remove('go');void r.offsetWidth;r.classList.add('go');promises()});
-const finish=(g,b)=>{const L=EV.filter(c=>c.group===g),n=L.indexOf(door);door=L[(n+1)%L.length];$('#door img').src=door.img;if(b)press('[data-fin]',b);promises()};
-$$('[data-fin]').forEach(b=>b.onclick=()=>finish(b.dataset.fin,b));finish('gloss');
-
 /* rooms: tap a room, see its photos (and videos: any file ending in .mp4 plays here) */
 const R=window.ROOMS, tabs=$$('.tabs button'), ul=$('.reel ul'); let room=0, at=0;
 function open(i){room=i;at=0;tabs.forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1});
@@ -24,7 +11,7 @@ function open(i){room=i;at=0;tabs.forEach((b,j)=>{b.setAttribute('aria-selected'
     else{const im=new Image(w,h);im.src=f;im.alt=M.t(a,e);im.loading=j?'lazy':'eager';if(w>=h)im.className='wide';li.append(im)}return li}));
   ul.scrollLeft=0;$('.arr').hidden=R[i].media.length<2;tell()}
 function tell(){const r=R[room],m=r.media[at];$('.tell h3').textContent=M.t(r.az,r.en);$('.tell .d').textContent=M.t(r.daz,r.den);$('.tell .now').textContent=(r.media.length>1?`${at+1}/${r.media.length}  `:'')+M.t(m[1],m[2]);
-  $('#waroom').href=M.wa(M.t('Salam! Saytda "{n}" işinizi gördüm ({r}). Belə mebelin qiyməti ilə maraqlanıram.','Hello! I saw “{n}” on your website ({r}). I’d like a price for something similar.',{n:M.t(m[1],m[2]),r:M.t(r.az,r.en)}))}
+  $('#waroom').href=M.wa(M.t('Salam! Saytda "{n}" işinizi gördüm ({r}). Belə mebel sifariş etmək istəyirəm.','Hello! I saw “{n}” on your website ({r}). I’d like to order something similar.',{n:M.t(m[1],m[2]),r:M.t(r.az,r.en)}))}
 tabs.forEach((b,i)=>{b.onclick=()=>{open(i);b.scrollIntoView({behavior:smooth,block:'nearest',inline:'center'})};b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=(i+d+tabs.length)%tabs.length;tabs[n].focus();tabs[n].click()}}});
 ul.addEventListener('scroll',()=>{const n=Math.round(ul.scrollLeft/ul.clientWidth);if(n!==at&&R[room].media[n]){ul.querySelectorAll('video').forEach(v=>v.pause());at=n;tell()}},{passive:true});
 $$('.arr button').forEach(b=>b.onclick=()=>{const n=(at+ +b.dataset.d+R[room].media.length)%R[room].media.length;ul.scrollTo({left:n*ul.clientWidth,behavior:smooth})});
@@ -84,5 +71,5 @@ $('#next').onclick=()=>flow(step+1);$('#back').onclick=()=>{flow(step-1);if(!ste
 $('#ask').onsubmit=e=>{e.preventDefault();const f=e.target,v=n=>[...f.querySelectorAll(`[name=${n}]:checked`)].map(i=>M.t(i.value,i.dataset.env)),t=$('#note').value.trim(),what=v('what'),L=[M.t('Salam! Mebel sifariş etmək istəyirəm.','Hello! I’d like to order furniture.')];
   if(what.length)L.push(M.t('Lazımdır: ','I need: ')+what.join(', '));L.push(M.t('Yer: ','Location: ')+v('city').join(''));if(t)L.push(t);const a=document.createElement('a');a.href=M.wa(L.join('\n'));f.dataset.url=a.href;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()};
 $$('[data-room]').forEach(a=>a.addEventListener('click',()=>{const i=$(`[name=what][value="${a.dataset.room}"]`);if(i)i.checked=true}));
-M.on.push(()=>{const keepAt=at;$$('.reel li').forEach((l,j)=>{const x=R[room].media[j],e=l.firstElementChild,s=x&&M.t(x[1],x[2]);if(x)e.tagName==='IMG'?e.alt=s:e.setAttribute('aria-label',s)});at=keepAt;tell();mark();labels();promises();flow(step)});
+M.on.push(()=>{const keepAt=at;$$('.reel li').forEach((l,j)=>{const x=R[room].media[j],e=l.firstElementChild,s=x&&M.t(x[1],x[2]);if(x)e.tagName==='IMG'?e.alt=s:e.setAttribute('aria-label',s)});at=keepAt;tell();mark();labels();flow(step)});
 open(0);from()})();

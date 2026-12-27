@@ -75,7 +75,8 @@ let raf=0,last=0;function run(){if(!raf){last=performance.now();raf=requestAnima
 function tick(t){const dt=Math.min(.05,(t-last)/1e3);last=t;let more=false;const go=(o,k,to,sp)=>{if(o[k]===to)return;const d=to-o[k];o[k]=calm||Math.abs(d)<.002?to:o[k]+d*(1-Math.exp(-dt*sp));if(o[k]!==to)more=true};
  F.forEach(f=>{if(t>=f.at)go(f,'v',f.to,5.2);else more=true});go(S,'night',S.nightTo,4);for(const z of[S.low,S.up]){go(z,'m',z.to,8);go(z,'a',z.on?1:0,8)}draw();raf=0;if(more){raf=requestAnimationFrame(tick)}}
 function size(){const r=cv.getBoundingClientRect();if(!r.width)return;const q=Math.min(devicePixelRatio||1,2);cv.width=r.width*q;cv.height=r.height*q;const a=r.width/r.height;
- if(a<1.42){const w=H*a;crop=[1556-w,0,w,H]}else if(a<1.5705)crop=[1600-H*a,0,H*a,H];else{const h=1470/a;crop=[130,(H-h)*.35,1470,h]}draw()}
+ // the full height of the photo always shows; narrow screens lose only the wall at the sides
+ const w=Math.min(W,H*a),h=w/a,wide=W-1470;crop=[w>1470?130*(1-(w-1470)/wide):Math.max(0,1600-w),(H-h)/2,w,h];draw()}
 new ResizeObserver(size).observe(cv);size();
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();o.lost?.()});
 const hit=e=>{const r=cv.getBoundingClientRect(),x=crop[0]+(e.clientX-r.left)/r.width*crop[2],y=crop[1]+(e.clientY-r.top)/r.height*crop[3];return F.find(f=>x>f.x0&&x<f.x1&&y>f.y0&&y<f.y1)};
