@@ -123,6 +123,10 @@ window.WORDS={
 "მთლიანი ბინა: საძინებელი და სამზარეულო, ვიდეო",
 "Komple daire: yatak odası ve mutfak, video"
 ],
+"Full apartment: kitchen, bedroom and living room, video": [
+"მთლიანი ბინა: სამზარეულო, საძინებელი და მისაღები, ვიდეო",
+"Komple daire: mutfak, yatak odası ve oturma odası, video"
+],
 "Full apartments": [
 "მთლიანი ბინა",
 "Komple daire"
