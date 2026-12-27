@@ -103,6 +103,15 @@ h2{font-size:clamp(1.75rem,3.5vw,3rem)}
 .tell{padding:clamp(24px,2.8vw,44px);display:flex;flex-direction:column;gap:16px;align-items:flex-start}.tell h3{font-size:clamp(1.7rem,2.5vw,2.3rem)}.tell .now{color:var(--soft);margin-top:auto}.tell .btn{width:100%}
 @media(max-width:900px){.tabs{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad);scroll-snap-type:x proximity}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:0 0 31%;min-width:118px;scroll-snap-align:start}.room{grid-template-columns:1fr;margin-inline:calc(var(--pad)*-1);border-radius:0;margin-top:14px}.reel li{height:min(112vw,560px)}.tell{padding:22px var(--pad) 28px}.tell .now{margin:0}}
 
+/* prices */
+.price{background:var(--sand)}.price .hd .lead{color:#4c463d}
+.rates{display:grid;grid-template-columns:1fr 1fr;border-radius:var(--r);overflow:hidden}
+.rates li{background:var(--white);padding:clamp(24px,3.4vw,52px);display:flex;flex-direction:column;align-items:flex-start}.rates .mdf{background:var(--charcoal);color:var(--ivory)}
+.rates h3{font-size:clamp(1.5rem,2.3vw,2.1rem)}.rates .per{margin-top:clamp(24px,3vw,44px);font-weight:600}
+.num{font:750 clamp(3.7rem,8.6vw,7.8rem)/1 var(--display);letter-spacing:-.05em;white-space:nowrap;margin:6px 0 18px}.num i{font-style:normal;margin-left:-.18em;font-size:.62em;letter-spacing:0;color:var(--terra)}.num small{font-size:.26em;letter-spacing:-.02em;margin-left:.1em}
+.rates .btn{margin-top:auto}.rates .num+p{margin-bottom:28px;max-width:36ch}.terms{margin-top:22px;max-width:76ch}
+@media(max-width:700px){.rates{grid-template-columns:1fr;margin-inline:calc(var(--pad)*-1 + 8px)}.rates .btn{width:100%;padding-inline:.6em}.num{font-size:clamp(3.6rem,21vw,6rem)}}
+
 /* work */
 .filt{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad)}.filt::-webkit-scrollbar{display:none}
 .filt button{flex:none;border:0;border-radius:99px;background:var(--white);padding:0 20px;min-height:48px;cursor:pointer;font-weight:600}.filt button:hover{background:var(--sand)}.filt button[aria-pressed=true]{background:var(--charcoal);color:var(--ivory)}
@@ -193,7 +202,7 @@ html[lang=ka] h2{font-size:clamp(1.65rem,3.3vw,2.8rem);line-height:1.16}html[lan
 @media(max-width:999px){html[lang=ka] .hero h1{font-size:clamp(1.5rem,7vw,3.2rem)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important;animation:none!important}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FurnitureStore","name":"Mamedov Mebel","url":"https://mamedovmebel.com/","image":"https://mamedovmebel.com/og.jpg","telephone":"+995599600534","email":"info@mamedovmebel.com","address":{"@type":"PostalAddress","addressLocality":"Tbilisi","addressCountry":"GE"},"areaServed":{"@type":"Country","name":"Georgia"},"sameAs":["https://www.instagram.com/mamedov.furniture/","https://www.facebook.com/Mamedovfurniture"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FurnitureStore","name":"Mamedov Mebel","url":"https://mamedovmebel.com/","image":"https://mamedovmebel.com/og.jpg","telephone":"+995599600534","email":"info@mamedovmebel.com","address":{"@type":"PostalAddress","addressLocality":"Tbilisi","addressCountry":"GE"},"priceRange":"From 350 GEL per m²","areaServed":{"@type":"Country","name":"Georgia"},"sameAs":["https://www.instagram.com/mamedov.furniture/","https://www.facebook.com/Mamedovfurniture"]}</script>
 <link rel="preload" href="hero.webp" as="image" type="image/webp">
 </head>
 <body>
@@ -236,6 +245,12 @@ html[lang=ka] h2{font-size:clamp(1.65rem,3.3vw,2.8rem);line-height:1.16}html[lan
     <div class="reel"><ul tabindex="0" aria-label="Şəkillər" data-en-label="Photos"></ul><div class="arr"><button type="button" data-d="-1" aria-label="Əvvəlki" data-en-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m15 5-7 7 7 7"/></svg></button><button type="button" data-d="1" aria-label="Növbəti" data-en-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg></button></div></div>
     <div class="tell"><h3></h3><p class="d"></p><p class="now" aria-live="polite"></p><a class="btn" id="waroom" href="https://wa.me/995599600534" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.2-1.36A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.08.8.82-3-.2-.31a8.2 8.2 0 1 1 6.96 3.84Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22a7.4 7.4 0 0 1-1.37-1.7c-.14-.25 0-.38.11-.5l.37-.43c.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.66.31c-.22.25-.86.84-.86 2.05s.88 2.38 1 2.54c.13.17 1.74 2.65 4.2 3.72.59.25 1.05.4 1.4.52.6.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.29Z"/></svg><span data-en="Get a price for this">Buna qiymət istəyin</span></a></div>
   </div>
+</div></section>
+
+<section class="band price" id="prices"><div class="wrap">
+  <div class="hd"><div><h2 data-en="Prices">Qiymətlər</h2><p class="lead" data-en="Starting prices for kitchens, wardrobes, beds and all other furniture.">Mətbəx, şkaf, çarpayı və digər mebellər üçün başlanğıc qiymətlər.</p></div></div>
+  <ul class="rates"><li class="lam"><h3 data-en="Laminate">Laminat</h3><p class=per data-en="Per m², from">1 m² qiyməti</p><p class="num">350 <i>₾</i><small data-en="&#8203;">-dən</small></p><p data-en="Stands up to daily use and is easy to clean.">Gündəlik istifadəyə davamlıdır, təmizləməsi asandır.</p><a class="btn wa" href="https://wa.me/995599600534" data-ma="Salam! Laminat mebelin qiyməti ilə maraqlanıram." data-me="Hello! I’d like a price for laminate furniture." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.2-1.36A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.08.8.82-3-.2-.31a8.2 8.2 0 1 1 6.96 3.84Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22a7.4 7.4 0 0 1-1.37-1.7c-.14-.25 0-.38.11-.5l.37-.43c.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.66.31c-.22.25-.86.84-.86 2.05s.88 2.38 1 2.54c.13.17 1.74 2.65 4.2 3.72.59.25 1.05.4 1.4.52.6.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.29Z"/></svg><span data-en="Get a laminate price">Laminat üçün qiymət istəyin</span></a></li><li class="mdf on-dark"><h3 data-en="MDF">MDF</h3><p class=per data-en="Per m², from">1 m² qiyməti</p><p class="num">400 <i>₾</i><small data-en="&#8203;">-dən</small></p><p data-en="Has a smooth surface that suits gloss and matt fronts.">Səthi hamardır, parlaq və tutqun fasadlar üçün uyğundur.</p><a class="btn wa" href="https://wa.me/995599600534" data-ma="Salam! MDF mebelin qiyməti ilə maraqlanıram." data-me="Hello! I’d like a price for MDF furniture." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.2-1.36A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.08.8.82-3-.2-.31a8.2 8.2 0 1 1 6.96 3.84Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22a7.4 7.4 0 0 1-1.37-1.7c-.14-.25 0-.38.11-.5l.37-.43c.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.66.31c-.22.25-.86.84-.86 2.05s.88 2.38 1 2.54c.13.17 1.74 2.65 4.2 3.72.59.25 1.05.4 1.4.52.6.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.29Z"/></svg><span data-en="Get an MDF price">MDF üçün qiymət istəyin</span></a></li></ul>
+  <p class="terms" data-en="The final price depends on size, colour and fittings. We agree it before work starts. Measuring, delivery and installation are free.">Yekun qiymət ölçüdən, rəngdən və furnituradan asılıdır. İşə başlamazdan əvvəl razılaşdırırıq. Ölçü, çatdırılma və quraşdırma pulsuzdur.</p>
 </div></section>
 
 <section class="band" id="work"><div class="wrap">
@@ -1218,6 +1233,54 @@ window.WORDS={
 "Write to us or call.": [
 "მოგვწერეთ ან დაგვირეკეთ.",
 "Bize yazın veya arayın."
+],
+"Prices": [
+"ფასები",
+"Fiyatlar"
+],
+"Starting prices for kitchens, wardrobes, beds and all other furniture.": [
+"საწყისი ფასები სამზარეულოზე, კარადაზე, საწოლსა და სხვა ავეჯზე.",
+"Mutfak, gardırop, yatak ve diğer mobilyalar için başlangıç fiyatları."
+],
+"Laminate": [
+"ლამინატი",
+"Laminat"
+],
+"MDF": [
+"MDF",
+"MDF"
+],
+"Per m², from": [
+"1 მ²-ის ფასი",
+"1 m² fiyatı, en az"
+],
+"Stands up to daily use and is easy to clean.": [
+"გამძლეა ყოველდღიური გამოყენებისას და ადვილად იწმინდება.",
+"Günlük kullanıma dayanıklıdır, temizliği kolaydır."
+],
+"Has a smooth surface that suits gloss and matt fronts.": [
+"აქვს გლუვი ზედაპირი, კარგად უხდება პრიალა და მქრქალ ფასადებს.",
+"Yüzeyi pürüzsüzdür, parlak ve mat kapaklara uygundur."
+],
+"Get a laminate price": [
+"გაიგეთ ლამინატის ფასი",
+"Laminat fiyatı alın"
+],
+"Get an MDF price": [
+"გაიგეთ MDF-ის ფასი",
+"MDF fiyatı alın"
+],
+"Hello! I’d like a price for laminate furniture.": [
+"გამარჯობა! მაინტერესებს ლამინატის ავეჯის ფასი.",
+"Merhaba! Laminat mobilya fiyatı öğrenmek istiyorum."
+],
+"Hello! I’d like a price for MDF furniture.": [
+"გამარჯობა! მაინტერესებს MDF ავეჯის ფასი.",
+"Merhaba! MDF mobilya fiyatı öğrenmek istiyorum."
+],
+"The final price depends on size, colour and fittings. We agree it before work starts. Measuring, delivery and installation are free.": [
+"საბოლოო ფასი დამოკიდებულია ზომაზე, ფერსა და ფურნიტურაზე. ფასზე მუშაობის დაწყებამდე ვთანხმდებით. აზომვა, მიწოდება და მონტაჟი უფასოა.",
+"Son fiyat ölçüye, renge ve aksesuarlara bağlıdır. İşe başlamadan önce anlaşırız. Ölçü, teslimat ve kurulum ücretsizdir."
 ]
 };
 </script>
