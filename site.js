@@ -13,9 +13,14 @@ addEventListener('DOMContentLoaded',()=>{const l=new URLSearchParams(location.se
 addEventListener('pageshow',()=>$$('.lang select').forEach(s=>[...s.options].forEach(o=>o.selected=o.defaultSelected)))})();
 // cookie consent: Google tags stay off until the visitor agrees
 (()=>{const K='mm-consent',box=document.getElementById('consent'),re=document.getElementById('reask'),out=document.getElementById('done');if(!box)return;
+// Meta Pixel: loads only after a yes, counts the visit and taps on WhatsApp links
+const pixel=()=>{if(window.fbq){fbq('consent','grant');return}
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','26000520392950857');fbq('track','PageView')};
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');if(a&&window.fbq&&get()==='yes')fbq('track','Contact')},true);
 const get=()=>{try{return localStorage.getItem(K)}catch(e){return window.mmConsent||null}},say=()=>{if(out)out.textContent=out.dataset[get()||'none']},open=o=>{box.hidden=!o;document.body.classList.toggle('asking',o)};
 box.onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c,was=get(),s=c==='yes'?'granted':'denied';window.mmConsent=c;try{localStorage.setItem(K,c)}catch(e){}
- gtag('consent','update',{ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s});if(c==='yes'&&was!=='yes')dataLayer.push({event:'cookie_consent_granted'});
+ gtag('consent','update',{ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s});if(c==='yes'&&was!=='yes')dataLayer.push({event:'cookie_consent_granted'});if(c==='yes')pixel();else if(window.fbq)fbq('consent','revoke');
  if(c==='no'){const h=location.hostname.replace(/^www\./,'');document.cookie.split(';').map(x=>x.split('=')[0].trim()).filter(n=>/^(_ga|_gid|_gat|_gcl|_fbp|_fbc)/.test(n)).forEach(n=>['','; domain='+h,'; domain=.'+h].forEach(d=>document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+d))}
  open(false);say();if(re&&re.dataset.on){re.focus();delete re.dataset.on}};
-if(re)re.onclick=()=>{re.dataset.on=1;open(true);box.querySelector('button').focus()};if(!get())open(true);say()})();
+if(re)re.onclick=()=>{re.dataset.on=1;open(true);box.querySelector('button').focus()};const saved=get();if(!saved)open(true);if(saved==='yes')pixel();say()})();
